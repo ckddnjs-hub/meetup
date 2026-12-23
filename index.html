@@ -62,9 +62,34 @@ td{height:46px;font-size:18px}
 .btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn:hover{background:var(--leaf);border-color:var(--leaf);color:var(--petal)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#done:focus{outline:none}
 dl{margin-top:44px}
 dt{font-weight:700;font-size:19px}
 dd+dt{margin-top:22px}
+
+/* 참석 여부 */
+form,#done{margin-top:40px}
+[hidden]{display:none!important}
+fieldset{border:0;min-width:0;margin-top:30px}
+legend,.label{display:block;font-weight:700;font-size:19px;padding:0;margin-bottom:10px}
+#name{width:100%;height:56px;font-family:inherit;font-size:22px;color:var(--leaf);background:transparent;border:0;border-bottom:2px solid var(--leaf);border-radius:0;padding:0 2px}
+#name::placeholder{color:#5b7a6a;opacity:1}
+.pick{display:flex;gap:8px}
+.pick label{flex:1;position:relative;cursor:pointer}
+.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.pick span{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 8px;border:1.5px solid var(--leaf);border-radius:27px;text-align:center;line-height:1.3}
+.pick input:checked+span{background:var(--leaf);color:var(--petal);font-weight:700}
+.pick input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
+.count{display:flex;align-items:center;gap:20px}
+.count button{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--leaf);background:transparent;color:var(--leaf);cursor:pointer;display:grid;place-items:center;touch-action:manipulation}
+.count button:disabled{opacity:.35;cursor:default}
+.count output{font-size:26px;font-weight:700;min-width:2.6em;text-align:center}
+#send{width:100%;margin-top:38px;min-height:58px;font-size:19px}
+#send:disabled{opacity:.6;cursor:default}
+#formError{color:var(--accent);font-weight:700;margin-top:16px}
+.quiet{font-size:16px;margin-top:14px}
+#done svg{display:block;width:92px;height:92px}
+#done h3{font-size:26px;line-height:1.5;margin-top:18px;letter-spacing:-.02em;overflow-wrap:anywhere}
 
 .end{position:relative;margin-top:60px;height:640px;overflow:hidden;color:var(--petal)}
 .end canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:manipulation}
@@ -88,6 +113,9 @@ dd+dt{margin-top:22px}
  table{margin:0 0 0 auto}
  .place{align-items:start}
  .place dl{margin-top:12px}
+ #rsvp{align-items:start}
+ #rsvp form,#done{margin-top:0}
+ #rsvp fieldset:first-of-type{margin-top:30px}
  .end{margin-top:90px}
 }
 @media(prefers-reduced-motion:reduce){.js .rise{opacity:1;transform:none;transition:none}#toast{transition:none}}
@@ -117,7 +145,7 @@ dd+dt{margin-top:22px}
   <div class="rise">
     <h2 class="big">5월 22일</h2>
     <p class="when">2027년 토요일 낮 1시<br><span id="dday"></span></p>
-    <div class="btns"><a class="btn main" href="wedding.ics">내 달력에 저장</a></div>
+    <div class="btns"><a class="btn" href="wedding.ics">내 달력에 저장</a></div>
   </div>
   <table class="rise" id="cal"><caption>2027년 5월 달력, 예식일은 22일</caption></table>
 </section>
@@ -137,6 +165,43 @@ dd+dt{margin-top:22px}
     <dt>자가용</dt><dd>주차 자리가 넉넉하지 않아 대중교통을 권해 드립니다.</dd>
     <dt>비가 오면</dt><dd>정원 옆 실내 홀에서 같은 시간에 진행합니다.</dd>
   </dl>
+</section>
+
+<section id="rsvp">
+  <div class="rise">
+    <h2>함께해 주실<br>수 있나요?</h2>
+    <p class="body">자리와 식사를 정성껏 준비할 수 있도록 5월&nbsp;8일까지 알려 주세요.</p>
+  </div>
+  <div class="rise">
+    <form id="form" novalidate>
+      <label class="label" for="name">이름</label>
+      <input id="name" name="name" maxlength="20" autocomplete="name" placeholder="성함을 적어 주세요">
+      <fieldset><legend>어느 쪽 손님이신가요?</legend><div class="pick">
+        <label><input type="radio" name="side" value="신랑"><span>신랑 하늘</span></label>
+        <label><input type="radio" name="side" value="신부"><span>신부 바다</span></label></div></fieldset>
+      <fieldset><legend>참석하시나요?</legend><div class="pick">
+        <label><input type="radio" name="attending" value="yes"><span>참석할게요</span></label>
+        <label><input type="radio" name="attending" value="no"><span>어려워요</span></label></div></fieldset>
+      <div id="more" hidden>
+        <fieldset><legend>본인까지 몇 분이신가요?</legend><div class="count">
+          <button type="button" id="less" aria-label="한 명 줄이기"><svg width="20" height="20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 10H17"/></svg></button>
+          <output id="guests" aria-live="polite">1명</output>
+          <button type="button" id="plus" aria-label="한 명 늘리기"><svg width="20" height="20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 10H17M10 3V17"/></svg></button></div></fieldset>
+        <fieldset><legend>식사도 하고 가시나요?</legend><div class="pick">
+          <label><input type="radio" name="meal" value="yes"><span>먹고 갈게요</span></label>
+          <label><input type="radio" name="meal" value="no"><span>예식만 볼게요</span></label></div></fieldset>
+      </div>
+      <p id="formError" role="alert" hidden></p>
+      <button class="btn main" id="send">참석 여부 보내기</button>
+      <p class="quiet">적어 주신 내용은 신랑 신부만 보고, 결혼식 준비에만 씁니다.</p>
+    </form>
+    <div id="done" tabindex="-1" hidden>
+      <svg viewBox="-30 -30 60 60" aria-hidden="true"><g fill="#e8694a"><ellipse cy="-15" rx="8.5" ry="14"/><ellipse cy="-15" rx="8.5" ry="14" transform="rotate(60)"/><ellipse cy="-15" rx="8.5" ry="14" transform="rotate(120)"/><ellipse cy="-15" rx="8.5" ry="14" transform="rotate(180)"/><ellipse cy="-15" rx="8.5" ry="14" transform="rotate(240)"/><ellipse cy="-15" rx="8.5" ry="14" transform="rotate(300)"/></g><circle r="8" fill="#f2c545"/></svg>
+      <h3 id="doneTitle"></h3>
+      <p id="doneText"></p>
+      <div class="btns"><button class="btn" type="button" id="edit">답 고치기</button><button class="btn" type="button" id="another">다른 분 답 보내기</button></div>
+    </div>
+  </div>
 </section>
 </main>
 
@@ -266,6 +331,7 @@ $('field').addEventListener('click',e=>{
   }
   $('cal').insertAdjacentHTML('beforeend',h+'<td></td>'.repeat(5)+'</tr></tbody>');
   const today=Math.floor((Date.now()+9*36e5)/864e5),left=Date.UTC(2027,4,22)/864e5-today; // 한국 날짜 기준
+  if(left<0)$('rsvp').hidden=true; // 예식이 지나면 참석 여부는 닫는다
   $('dday').textContent=left>0?`예식까지 ${left}일 남았습니다`:left===0?'바로 오늘입니다':'함께해 주셔서 고맙습니다';
 })();
 
@@ -285,6 +351,54 @@ $('share').onclick=async()=>{
   if(navigator.share){try{await navigator.share({title:document.title,text:'2027년 5월 22일 토요일 낮 1시, 부암동 소담정원',url});return}catch(e){if(e.name==='AbortError')return}}
   copy(url,'청첩장 주소를 복사했습니다');
 };
+
+/* ---- 참석 여부 ---- */
+(()=>{
+  const form=$('form'),KEY='rsvp-answer';let guests=1,id=null,sending=false;
+  const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
+  const save=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch{}};
+  const newId=()=>{const a=crypto.getRandomValues(new Uint8Array(16));a[6]=a[6]&15|64;a[8]=a[8]&63|128;return[...a].map((n,i)=>([4,6,8,10].includes(i)?'-':'')+n.toString(16).padStart(2,'0')).join('')};
+  const val=n=>form.elements[n].value;
+  const count=()=>{$('guests').textContent=guests+'명';$('less').disabled=guests<=1;$('plus').disabled=guests>=10};
+  const more=()=>{$('more').hidden=val('attending')!=='yes'};
+  const fail=(m,el)=>{$('formError').textContent=m;$('formError').hidden=false;if(el)el.focus()};
+  const showDone=a=>{
+    $('doneTitle').textContent=a.name+' 님의 답을 잘 받았습니다';
+    $('doneText').textContent=a.attending?`${a.guests}명, ${a.meal?'식사까지 함께해 주시는':'예식에 함께해 주시는'} 것으로 전했습니다. 오월에 정원에서 뵙겠습니다.`:'멀리서 보내 주시는 마음, 감사히 받겠습니다.';
+    form.hidden=true;$('done').hidden=false;
+  };
+  const showForm=a=>{
+    form.reset();guests=a&&a.guests||1;$('formError').hidden=true;
+    if(a){form.elements.name.value=a.name;form.elements.side.value=a.side;form.elements.attending.value=a.attending?'yes':'no';if(a.attending)form.elements.meal.value=a.meal?'yes':'no'}
+    count();more();$('done').hidden=true;form.hidden=false;$('name').focus();
+  };
+  $('less').onclick=()=>{guests=Math.max(1,guests-1);count()};
+  $('plus').onclick=()=>{guests=Math.min(10,guests+1);count()};
+  form.addEventListener('change',()=>{more();$('formError').hidden=true});
+  $('name').addEventListener('input',()=>{$('formError').hidden=true});
+  let last=load();
+  $('edit').onclick=()=>{id=last.id;showForm(last)};
+  $('another').onclick=()=>{id=newId();showForm(null)};
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();if(sending)return;
+    const name=val('name').trim(),yes=val('attending')==='yes';
+    if(!name)return fail('이름을 적어 주세요.',$('name'));
+    if(!val('side'))return fail('어느 쪽 손님인지 골라 주세요.',form.querySelector('[name=side]'));
+    if(!val('attending'))return fail('참석 여부를 골라 주세요.',form.querySelector('[name=attending]'));
+    if(yes&&!val('meal'))return fail('식사 여부를 골라 주세요.',form.querySelector('[name=meal]'));
+    id=id||newId(); // 실패해서 다시 눌러도 같은 번호라 두 번 저장되지 않는다
+    const a={id,name,side:val('side'),attending:yes,guests:yes?guests:0,meal:yes&&val('meal')==='yes'};
+    sending=true;$('send').disabled=true;$('send').textContent='보내는 중';$('formError').hidden=true;
+    try{
+      const res=await fetch('/api/rsvp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(a)});
+      const out=await res.json().catch(()=>({}));
+      if(!res.ok||!out.ok)fail(out.error||'보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.');
+      else{last=a;save(a);showDone(a);$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})}
+    }catch{fail('인터넷 연결을 확인하고 다시 눌러 주세요.')}
+    sending=false;$('send').disabled=false;$('send').textContent='참석 여부 보내기';
+  });
+  count();if(last&&last.id&&typeof last.name==='string')showDone(last);else last=null;
+})();
 
 /* ---- 시작 ---- */
 function drawAll(){drawHero();drawField()}
