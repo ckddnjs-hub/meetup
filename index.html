@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>도현과 서윤, 결혼합니다</title>
+<meta name="description" content="2027년 5월 22일 토요일 낮 1시, 부암동 소담정원으로 초대합니다.">
+<meta name="theme-color" content="#1d4a38">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="도현과 서윤, 결혼합니다">
+<meta property="og:description" content="2027년 5월 22일 토요일 낮 1시, 부암동 소담정원으로 초대합니다.">
+<meta property="og:url" content="https://ckddnjs-hub.github.io/meetup/">
+<meta property="og:image" content="https://ckddnjs-hub.github.io/meetup/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32'%3E%3Cg fill='%23c23f22'%3E%3Ccircle r='6' cy='-8'/%3E%3Ccircle r='6' cx='7.600' cy='-2.500'/%3E%3Ccircle r='6' cx='4.700' cy='6.500'/%3E%3Ccircle r='6' cx='-4.700' cy='6.500'/%3E%3Ccircle r='6' cx='-7.600' cy='-2.500'/%3E%3C/g%3E%3Ccircle r='5' fill='%23f2c545'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--leaf:#1d4a38;--paper:#eef4e8;--accent:#b93a1f;--petal:#fbf6e4}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--leaf);font:400 17px/1.8 'Gowun Batang','Nanum Myeongjo',serif;word-break:keep-all;overflow-wrap:break-word}
+h1,h2{font-weight:700;letter-spacing:-.03em}
+canvas{display:block}
+a{color:inherit}
+
+.hero{position:relative;height:100vh;height:100svh;min-height:640px;background:var(--leaf);color:var(--petal);overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-text{position:relative;padding:clamp(40px,8.500svh,84px) 32px 0;max-width:1140px;margin:auto}
+h1{font-size:clamp(39px,12.800vw,56px);line-height:1.28}
+h1 span{display:block}
+.hero-text p{font-size:18px;line-height:1.7;margin-top:18px}
+
+section{max-width:1140px;margin:auto;padding:104px 32px 0}
+h2{font-size:34px;line-height:1.4}
+.body{margin-top:26px;max-width:30em}
+.family{margin-top:36px;line-height:2}
+.family b{font-size:22px;margin-left:.25em}
+.photo{margin:56px auto 0;width:100%;max-width:340px}
+.photo canvas,.photo img{display:block;width:100%;height:auto}
+.photo img{aspect-ratio:3/4;object-fit:cover;border-radius:170px 170px 0 0}
+
+.big{font-size:clamp(68px,21.500vw,132px);line-height:1.05;letter-spacing:-.05em;white-space:nowrap}
+.when{font-size:20px;margin-top:16px}
+#dday{font-weight:700;color:var(--accent)}
+table{width:100%;max-width:440px;margin-top:40px;border-collapse:collapse;table-layout:fixed;text-align:center}
+caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+th{font-weight:400;font-size:16px;padding-bottom:8px}
+td{height:46px;font-size:18px}
+.the-day{position:relative;color:#fff;font-weight:700}
+.the-day svg{position:absolute;left:50%;top:50%;width:58px;height:58px;transform:translate(-50%,-50%)}
+.the-day span{position:relative}
+
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.btn{font-family:inherit;font-size:17px;font-weight:700;line-height:1.3;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 16px;border-radius:26px;white-space:nowrap;border:1.500px solid var(--leaf);background:transparent;color:var(--leaf);text-decoration:none;cursor:pointer}
+.btn.main,.end .btn{padding:0 26px}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:hover{background:var(--leaf);border-color:var(--leaf);color:var(--petal)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+dl{margin-top:44px}
+dt{font-weight:700;font-size:19px}
+dd+dt{margin-top:22px}
+
+.end{position:relative;margin-top:60px;height:640px;overflow:hidden;color:var(--petal)}
+.end canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:manipulation}
+.end-text{position:absolute;left:0;right:0;top:220px;text-align:center;padding:0 24px;pointer-events:none}
+.end-text p{margin-top:10px}
+.end-text .btn{pointer-events:auto;margin-top:26px;border-color:var(--petal);color:var(--petal)}
+.end-text .btn:hover{background:var(--petal);color:var(--leaf)}
+.end :focus-visible{outline-color:var(--petal)}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--petal);color:var(--leaf);padding:12px 22px;border-radius:24px;font-size:16px;max-width:calc(100% - 40px);width:max-content;text-align:center;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;box-shadow:0 4px 20px #0f2a1f55;z-index:5}
+#toast.on{opacity:1;visibility:visible}
+.js .rise{opacity:0;transform:translateY(18px);transition:opacity .9s,transform .9s}
+.js .rise.in{opacity:1;transform:none}
+
+@media(min-width:860px){
+ body{font-size:18px}
+ h1{font-size:72px;line-height:1.25}
+ .hero-text p{font-size:21px}
+ section{padding-top:150px;display:grid;grid-template-columns:1fr 1fr;gap:0 90px;align-items:center}
+ h2{font-size:46px}
+ .photo{margin:0 auto;max-width:400px}
+ table{margin:0 0 0 auto}
+ .place{align-items:start}
+ .place dl{margin-top:12px}
+ .end{margin-top:90px}
+}
+@media(prefers-reduced-motion:reduce){.js .rise{opacity:1;transform:none;transition:none}#toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <canvas id="meadow" role="img" aria-label="꽃이 가득한 들판 사이 오솔길을 신랑과 신부가 손잡고 걷는 그림"></canvas>
+  <div class="hero-text" id="heroText">
+    <h1><span>도현과 서윤,</span><span>오월의 정원에서</span><span>결혼합니다</span></h1>
+    <p>2027년 5월 22일 토요일 낮 1시<br> 부암동 소담정원</p>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="rise">
+    <h2>한길을 함께<br>걸으려 합니다</h2>
+    <p class="body">서로의 걸음에 맞춰 걷는 법을 배운 두 사람이 이제 부부가 되어 같은 길에 섭니다. 꽃이 한창인 오월, 가까이 오셔서 저희의 첫걸음을 지켜봐 주세요.</p>
+    <p class="family">이정훈 · 김미경의 아들 <b>도현</b><br>한상우 · 박은주의 딸 <b>서윤</b></p>
+  </div>
+  <!-- 사진을 넣으려면 아래 canvas 줄을 <img src="사진파일이름.jpg" alt="신랑 신부 사진"> 으로 바꾸면 됩니다 -->
+  <div class="photo rise"><canvas id="bouquet" role="img" aria-label="오월의 꽃을 묶은 부케 그림"></canvas></div>
+</section>
+
+<section>
+  <div class="rise">
+    <h2 class="big">5월 22일</h2>
+    <p class="when">2027년 토요일 낮 1시<br><span id="dday"></span></p>
+    <div class="btns"><a class="btn main" href="wedding.ics">내 달력에 저장</a></div>
+  </div>
+  <table class="rise" id="cal"><caption>2027년 5월 달력, 예식일은 22일</caption></table>
+</section>
+
+<section class="place">
+  <div class="rise">
+    <h2>부암동 소담정원</h2>
+    <p class="body" id="addr">서울 종로구 부암동</p>
+    <div class="btns">
+      <a class="btn" target="_blank" rel="noopener" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EB%B6%80%EC%95%94%EB%8F%99">네이버 지도</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EB%B6%80%EC%95%94%EB%8F%99">카카오맵</a>
+      <button class="btn" type="button" id="copyAddr">주소 복사</button>
+    </div>
+  </div>
+  <dl class="rise">
+    <dt>지하철과 버스</dt><dd>3호선 경복궁역 3번 출구에서 1020, 7022, 7212번 버스를 타고 부암동주민센터에서 내리세요.</dd>
+    <dt>자가용</dt><dd>주차 자리가 넉넉하지 않아 대중교통을 권해 드립니다.</dd>
+    <dt>비가 오면</dt><dd>정원 옆 실내 홀에서 같은 시간에 진행합니다.</dd>
+  </dl>
+</section>
+</main>
+
+<footer class="end">
+  <canvas id="field" role="img" aria-label="누르면 꽃이 피는 꽃밭"></canvas>
+  <div class="end-text">
+    <h2>꽃 한 송이<br>남겨 주세요</h2>
+    <p>빈 풀밭을 누르면 꽃이 피어납니다</p>
+    <button class="btn" type="button" id="share">청첩장 공유하기</button>
+  </div>
+</footer>
+<div id="toast" role="status"></div>
+
+<script>
+document.documentElement.classList.add('js');
+const $=id=>document.getElementById(id);
+const COLORS=['#fff8ea','#f6b8c4','#f2c545','#e8694a','#a9c6ea'];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const seeded=q=>()=>(q=(q*16807)%2147483647)/2147483647;
+
+/* ---- 꽃 그리기 ---- */
+function head(c,f,x,y,k){ // 꽃송이 하나
+  c.fillStyle=f.c;
+  if(f.t<.55){
+    for(let i=0;i<6;i++){c.save();c.translate(x,y);c.rotate(i*Math.PI/3);c.beginPath();c.ellipse(0,-3.6*k,2*k,3.7*k,0,0,7);c.fill();c.restore()}
+    c.fillStyle=f.c==='#f2c545'?'#7a4a12':'#f2c545';c.beginPath();c.arc(x,y,1.9*k,0,7);c.fill();
+  }else if(f.t<.8){
+    c.beginPath();c.moveTo(x-5*k,y-6*k);c.quadraticCurveTo(x-6*k,y+2*k,x,y+2*k);c.quadraticCurveTo(x+6*k,y+2*k,x+5*k,y-6*k);
+    c.lineTo(x+2.5*k,y-3*k);c.lineTo(x,y-7*k);c.lineTo(x-2.5*k,y-3*k);c.fill();
+  }else for(let i=0;i<5;i++){c.beginPath();c.arc(x+(i%2?1.5:-1.5)*k,y+i*3*k,1.8*k,0,7);c.fill()}
+}
+function flower(c,f,s=1){ // 줄기까지. s는 자란 정도(0~1)
+  const k=f.k,h=f.h*k*s,b=f.b*k*s;
+  c.save();c.translate(f.x,f.y);c.strokeStyle=f.g;c.lineWidth=1.5*k;c.lineCap='round';c.beginPath();
+  c.moveTo(0,0);c.quadraticCurveTo(0,-h*.6,b,-h);
+  c.moveTo(0,0);c.quadraticCurveTo(6*k*s,-h*.3,9*k*s,-h*.5);
+  c.moveTo(0,0);c.quadraticCurveTo(-6*k*s,-h*.3,-8*k*s,-h*.6);c.stroke();
+  head(c,f,b,-h,k*s);c.restore();
+}
+const seed=(r,x,y,k)=>({x,y,k,h:14+r()*16,b:(r()-.5)*8,c:COLORS[r()*5|0],t:r(),g:r()<.5?'#3f7d55':'#5f9a5c'});
+function fit(cv,w,h){const d=Math.min(devicePixelRatio||1,2);cv.width=w*d;cv.height=h*d;const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return c}
+
+/* ---- 첫 화면 꽃밭 ---- */
+function couple(c,x,y,s){
+  c.save();c.translate(x,y);c.scale(s,s);
+  const F=(p,f)=>{c.fillStyle=f;c.fill(new Path2D(p))},S=(p,f,w)=>{c.strokeStyle=f;c.lineWidth=w;c.lineCap='round';c.stroke(new Path2D(p))},O=(x,y,r,f)=>{c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,7);c.fill()};
+  c.fillStyle='#a89f6c';c.beginPath();c.ellipse(2,2,30,5,0,0,7);c.fill();
+  S('M-17 -2V-26M-9 -2V-26','#1b2333',6.5);F('M-21-24V-46Q-21-53-13-53T-5-46V-24Z','#1b2333');
+  O(-13,-61,7,'#efc7a4');F('M-20.5-61A7.5 7.5 0 0 1-5.5-62Q-12-66-20.5-61Z','#2b1c14');
+  S('M-7-47L1-32','#1b2333',5);
+  F('M13-60Q30-40 29 1L20 1Z','#ffffffbb');F('M7-51H17L18-37Q26-16 28 1Q12 5-3 1Q3-18 6-37Z','#fffdf6');
+  S('M8-48L2-31','#efc7a4',3.6);O(12,-59,6.5,'#efc7a4');F('M5-59Q5-68 13-67T19-57Q21-50 17-51Q18-60 5-59Z','#4a2a1a');
+  c.restore();
+}
+function meadow(cv,W,H,top){
+  const c=fit(cv,W,H),r=seeded(7),D=H-top,wide=W>=860;
+  const cx=W*(wide?.64:.53),amp=Math.min(W*.18,190),half=Math.min(W*.115,130);
+  const px=y=>cx+amp*Math.sin((y-top-D*.05)/D*4.7),pw=y=>Math.max(0,(y-top-D*.05)/D*half);
+  c.fillStyle='#d9cf9f';c.beginPath();
+  for(let y=top+D*.05;y<=H+6;y+=4)c.lineTo(px(y)-pw(y),y);
+  for(let y=H+6;y>=top+D*.05;y-=4)c.lineTo(px(y)+pw(y),y);
+  c.fill();
+  const fy=top+D*.5,s=wide?1.25:Math.min(1,D/430),grow=wide?1.25:Math.max(.8,Math.min(1,D/430)),list=[];
+  const n=Math.min(2600,W*D/305/(grow*grow));
+  for(let i=0;i<n;i++){
+    const y=top+Math.pow(r(),.8)*(D+22),x=r()*(W+10)-5,f=seed(r,x,y,(.38+(y-top)/D*1.2)*grow);
+    if(y>top+D*.05&&Math.abs(x-px(y))<pw(y)+7)continue;
+    if(y>fy-14*s&&y<fy+42*s&&Math.abs(x-px(fy))<48*s)continue;
+    list.push(f);
+  }
+  list.sort((a,b)=>a.y-b.y);let put=false;
+  for(const f of list){if(!put&&f.y>fy){couple(c,px(fy),fy,s);put=true}flower(c,f)}
+}
+function drawHero(){const h=document.querySelector('.hero'),t=$('heroText');meadow($('meadow'),h.clientWidth,h.clientHeight,t.offsetTop+t.offsetHeight+22)}
+
+/* ---- 부케 ---- */
+function drawBouquet(){
+  const cv=$('bouquet');if(!cv)return;
+  const W=340,H=430,c=fit(cv,W,H),r=seeded(23),tx=170,ty=292,fs=[];
+  for(let i=0;i<46;i++){const a=i*2.39996,d=Math.sqrt(i/46)*122;fs.push({x:tx+Math.cos(a)*d*1.08,y:140+Math.sin(a)*d*.88,k:3.1+r()*1.1,c:COLORS[(i*3+(r()*2|0))%5],t:i%4===3?.6:.1,d})}
+  c.lineCap='round';
+  for(let i=0;i<34;i++){const a=Math.PI*(1.06+i/33*.88)+(r()-.5)*.08,L=128+r()*22,x=tx+Math.cos(a)*L*1.02,y=172+Math.sin(a)*L*.96;
+    c.strokeStyle=c.fillStyle=i%2?'#3f7d55':'#5f9a5c';c.lineWidth=2.5;c.beginPath();c.moveTo(tx,ty);c.quadraticCurveTo(tx+(x-tx)*.4,y+70,x,y);c.stroke();
+    c.save();c.translate(x,y);c.rotate(a);c.beginPath();c.ellipse(0,0,15,6,0,0,7);c.fill();c.restore()}
+  for(let i=-5;i<=5;i++){c.strokeStyle=i%2?'#3f7d55':'#5f9a5c';c.lineWidth=5;c.beginPath();c.moveTo(tx+i*18,ty-86);c.quadraticCurveTo(tx+i*5,ty-20,tx+i*2.5,ty);c.quadraticCurveTo(tx-i*2,ty+50,tx-i*7,ty+112-Math.abs(i)*3);c.stroke()}
+  fs.sort((a,b)=>b.d-a.d).forEach(f=>head(c,f,f.x,f.y,f.k));
+  const R=(p)=>{c.fillStyle='#b93a1f';c.fill(new Path2D(p))};
+  R('M170 300Q118 262 112 294T170 304Z');R('M170 300Q222 262 228 294T170 304Z');
+  R('M166 302Q150 344 128 372L146 370L150 384Q172 346 176 302Z');R('M168 302Q186 350 206 380L210 364L226 366Q194 336 178 300Z');
+  c.beginPath();c.roundRect?c.roundRect(150,289,40,24,8):c.rect(150,289,40,24);c.fill();
+}
+
+/* ---- 끝 화면 꽃밭: 누르면 꽃이 핀다 ---- */
+const planted=[];let fieldBase,fieldTop=130;
+function drawField(){
+  const cv=$('field'),W=cv.clientWidth,H=cv.clientHeight,c=fit(cv,W,H),r=seeded(41);
+  c.fillStyle='#1d4a38';c.fillRect(0,fieldTop,W,H);
+  const back=[],front=[];
+  for(let i=0;i<W/6;i++)back.push(seed(r,r()*W,fieldTop+4+r()*26,1.1+r()*1.3));
+  for(let i=0;i<W/5;i++)front.push(seed(r,r()*W,H-45+r()*60,1.3+r()*.7));
+  [...back.sort((a,b)=>a.y-b.y),...front.sort((a,b)=>a.y-b.y)].forEach(f=>flower(c,f));
+  fieldBase=document.createElement('canvas');fieldBase.width=cv.width;fieldBase.height=cv.height;fieldBase.getContext('2d').drawImage(cv,0,0);
+  paint();
+}
+let ticking=false;
+function paint(){
+  const cv=$('field'),c=cv.getContext('2d'),now=performance.now();let more=false;
+  c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.drawImage(fieldBase,0,0);c.restore();
+  for(const f of planted){const p=calm?1:Math.min(1,(now-f.at)/700);if(p<1)more=true;flower(c,{...f,x:f.u*cv.clientWidth},Math.max(.02,1-Math.pow(1-p,3)))}
+  ticking=more;if(more)requestAnimationFrame(paint);
+}
+$('field').addEventListener('click',e=>{
+  const b=e.currentTarget.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+  if(y<fieldTop)return;
+  const f=seed(Math.random,x,y+18,1.7+Math.random()*.7);f.u=x/b.width;f.at=performance.now();
+  planted.push(f);if(planted.length>150)planted.shift();planted.sort((a,b)=>a.y-b.y);
+  if(!ticking){ticking=true;requestAnimationFrame(paint)}
+});
+
+/* ---- 달력과 남은 날 ---- */
+(()=>{
+  let h='<thead><tr>'+[...'일월화수목금토'].map(d=>`<th scope="col">${d}</th>`).join('')+'</tr></thead><tbody><tr>'+'<td></td>'.repeat(6);
+  const petals=[0,60,120,180,240,300].map(a=>`<ellipse cy="-15" rx="10" ry="14" transform="rotate(${a})"/>`).join('');
+  for(let d=1;d<=31;d++){
+    h+=d===22?`<td class="the-day"><svg viewBox="-30 -30 60 60" fill="#b93a1f" aria-hidden="true">${petals}<circle r="16"/></svg><span>22</span></td>`:`<td>${d}</td>`;
+    if((d+6)%7===0&&d<31)h+='</tr><tr>';
+  }
+  $('cal').insertAdjacentHTML('beforeend',h+'<td></td>'.repeat(5)+'</tr></tbody>');
+  const today=Math.floor((Date.now()+9*36e5)/864e5),left=Date.UTC(2027,4,22)/864e5-today; // 한국 날짜 기준
+  $('dday').textContent=left>0?`예식까지 ${left}일 남았습니다`:left===0?'바로 오늘입니다':'함께해 주셔서 고맙습니다';
+})();
+
+/* ---- 복사와 공유 ---- */
+let timer;function toast(m){$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('on'),2200)}
+async function copy(text,ok){
+  let done=false;
+  try{await navigator.clipboard.writeText(text);done=true}catch{
+    const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;top:0;opacity:0';document.body.append(t);t.select();
+    try{done=document.execCommand('copy')}catch{}t.remove();
+  }
+  toast(done?ok:'복사하지 못했습니다. 길게 눌러 복사해 주세요');
+}
+$('copyAddr').onclick=()=>copy($('addr').textContent+' 소담정원','주소를 복사했습니다');
+$('share').onclick=async()=>{
+  const url=location.href.split('#')[0];
+  if(navigator.share){try{await navigator.share({title:document.title,text:'2027년 5월 22일 토요일 낮 1시, 부암동 소담정원',url});return}catch(e){if(e.name==='AbortError')return}}
+  copy(url,'청첩장 주소를 복사했습니다');
+};
+
+/* ---- 시작 ---- */
+function drawAll(){drawHero();drawField()}
+drawAll();drawBouquet();
+if(document.fonts)document.fonts.ready.then(drawHero);
+let lastW=innerWidth,rt;addEventListener('resize',()=>{if(innerWidth===lastW)return;lastW=innerWidth;clearTimeout(rt);rt=setTimeout(drawAll,120)});
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rise').forEach(e=>io.observe(e))}
+else document.querySelectorAll('.rise').forEach(e=>e.classList.add('in'));
+</script>
+</body>
+</html>
